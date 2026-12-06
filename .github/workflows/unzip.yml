@@ -1,0 +1,28 @@
+name: Unzip Project
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          unzip -o AM2CC_DIC.zip
+          rm AM2CC_DIC.zip
+          if [ -d "AM2CC_DIC" ]; then
+            shopt -s dotglob
+            mv AM2CC_DIC/* ./
+            rmdir AM2CC_DIC
+          fi
+          rm -f .github/workflows/unzip.yml
+      - name: Save
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Unzip project" || echo "nothing"
+          git push￼Enter
